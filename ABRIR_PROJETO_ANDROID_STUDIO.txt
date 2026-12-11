@@ -1,0 +1,12 @@
+ABRIR O PROJETO CORRETAMENTE
+
+1. Extraia todo este ZIP para uma pasta.
+2. No Android Studio, clique em Open.
+3. Selecione a pasta que acabou de extrair.
+4. Confira que settings.gradle.kts aparece diretamente nessa pasta, junto de app/ e build.gradle.kts.
+5. Não selecione USBWEBSERVER_ROOT/ nem app/ isoladamente.
+
+O erro anterior aconteceu porque foi selecionada a pasta externa que continha outra pasta
+GasparAestheticsMobile. Este ZIP foi reorganizado para não existir esse nível extra.
+
+Depois do Sync, configure e mantenha o USBWebserver ligado para testar a API PHP/MySQL.

@@ -1,0 +1,417 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fdf6f0;
+    color: #2c2c2c;
+    line-height: 1.6;
+}
+
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 4%;
+    background-color: #fff;
+    border-bottom: 1px solid #f0e4d9;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, .06);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: #c9a87c;
+}
+
+.tag {
+    background-color: #f8e8e0;
+    color: #b8956a;
+    font-size: .66rem;
+    padding: .28rem .7rem;
+    border-radius: 50px;
+    display: inline-block;
+    margin-left: 10px;
+}
+
+.acoes {
+    display: flex;
+    gap: .6rem;
+}
+
+.botao {
+    border-radius: 50px;
+    padding: .7rem 1.4rem;
+    font-family: inherit;
+    font-size: .9rem;
+    cursor: pointer;
+    text-decoration: none;
+    background-color: #c9a87c;
+    color: #fff;
+    border: none;
+    transition: 0.2s;
+}
+
+.botao:hover {
+    background-color: #b8956a;
+}
+
+.botao-claro {
+    background-color: #fff;
+    border: 1px solid #f0e4d9;
+    color: #6f6862;
+}
+
+.botao-claro:hover {
+    background-color: #f9f4f0;
+}
+
+.botao-perigo {
+    background-color: #fbeaea;
+    color: #d97373;
+}
+
+.botao-perigo:hover {
+    background-color: #f5d6d6;
+}
+
+.botao-pequeno {
+    padding: .45rem .9rem;
+    font-size: .78rem;
+}
+
+.boas-vindas {
+    text-align: center;
+    padding: 2rem 1rem .5rem;
+}
+
+.boas-vindas h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    color: #b8956a;
+}
+
+.layout {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 1.6rem;
+    width: 96%;
+    max-width: 1500px;
+    margin: 2rem auto;
+    align-items: flex-start;
+}
+
+.menu {
+    flex: 0 0 270px;
+    width: 270px;
+    max-width: 270px;
+    background-color: #fff;
+    border-radius: 24px;
+    padding: 1rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+}
+
+.item {
+    display: block;
+    padding: .85rem 1rem;
+    border-radius: 14px;
+    cursor: pointer;
+    margin-bottom: .4rem;
+    color: #6f6862;
+    transition: .2s;
+    font-weight: 500;
+}
+
+.item:hover, .item.ativo {
+    background-color: #c9a87c;
+    color: #fff;
+}
+
+.conteudo {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 0;
+}
+
+.painel {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    background-color: #fff;
+    border-radius: 22px;
+    padding: 1.4rem;
+    margin-bottom: 1.4rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .07);
+}
+
+.formulario {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    flex: 1;
+    min-width: 200px;
+}
+
+.campo label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #6f6862;
+    margin-left: 5px;
+}
+
+input, select {
+    border: 1px solid #f0e4d9;
+    border-radius: 12px;
+    padding: .75rem;
+    width: 100%;
+    font-family: inherit;
+    background-color: #fafafa;
+    transition: 0.2s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #c9a87c;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(201, 168, 124, 0.15);
+}
+
+.tabela {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+}
+
+.tabela td {
+    padding: .9rem;
+    border-bottom: 1px solid #f8efe7;
+    font-size: .9rem;
+    vertical-align: middle;
+}
+
+.tabela .cabecalho td {
+    background-color: #fff8f2;
+    font-weight: 600;
+    color: #6f6862;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 10px 10px 0 0;
+}
+
+.tabela tr:hover td {
+    background-color: #fdfaf7;
+}
+
+.badge {
+    padding: .3rem .65rem;
+    border-radius: 50px;
+    font-size: .72rem;
+    font-weight: 600;
+    display: inline-block;
+    text-align: center;
+}
+
+.verde {
+    background: #eaf6ee;
+    color: #3f8f58;
+}
+
+.amarelo {
+    background: #fff3dd;
+    color: #b47716;
+}
+
+.vermelho {
+    background: #fbe8e8;
+    color: #b94f4f;
+}
+
+.roxo {
+    background: #f0e6ff;
+    color: #7a4fb5;
+}
+
+.stats {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+    flex-wrap: wrap;
+}
+
+.stat {
+    flex: 1;
+    padding: 1.2rem;
+    background: #fff;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, .05);
+    min-width: 180px;
+}
+
+.stat-icone {
+    font-size: 1.8rem;
+    background: #fff8f2;
+    padding: 12px;
+    border-radius: 16px;
+}
+
+.stat-info strong {
+    font-size: 1.6rem;
+    color: #2c2c2c;
+    display: block;
+    line-height: 1.2;
+}
+
+.stat-info span {
+    font-size: 0.85rem;
+    color: #6f6862;
+    font-weight: 500;
+}
+
+.estoque {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    justify-content: center;
+}
+
+.qty {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    background: #fff;
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.qty:hover {
+    background: #c9a87c;
+    color: #fff;
+    border-color: #c9a87c;
+    transform: scale(1.1);
+}
+
+.subtitulo {
+    color: #6f6862;
+    font-size: 0.95rem;
+    margin-bottom: 1.4rem;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: .2rem;
+    color: #2c2c2c;
+}
+
+/* Ajustes responsivos e prevenção de rolagem horizontal da página. */
+@media (max-width: 900px) {
+    .layout {
+        display: block;
+        width: 94%;
+    }
+
+    .menu {
+        width: 100%;
+        max-width: none;
+        margin-bottom: 1.4rem;
+    }
+
+    .conteudo {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .topo {
+        flex-wrap: wrap;
+        gap: .8rem;
+    }
+
+    .logo {
+        font-size: 1.45rem;
+    }
+
+    .acoes {
+        flex-wrap: wrap;
+    }
+
+    .boas-vindas h2 {
+        font-size: 1.5rem;
+    }
+
+    .stat {
+        min-width: 100%;
+    }
+}
+
+
+/* Formulários de cadastro e registro de vendas. */
+.titulo-card {
+    margin-bottom: .35rem;
+    color: #2c2c2c;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+}
+
+.texto-ajuda {
+    color: #6f6862;
+    font-size: .84rem;
+    margin-bottom: 1.1rem;
+}
+
+.campo-largo {
+    flex: 1 1 100%;
+}
+
+.linha-botoes {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: .25rem;
+}
+
+button:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}

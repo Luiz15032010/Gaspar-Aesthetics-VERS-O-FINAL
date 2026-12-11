@@ -1,0 +1,82 @@
+GASPAR AESTHETICS MOBILE — INSTALAÇÃO NO USBWEBSERVER 8.6
+
+ESTE PACOTE JÁ CONTÉM A PASTA PHP PRONTA PARA COPIAR.
+
+1. Feche/pare o USBWebserver antes de copiar os arquivos.
+2. Abra a pasta USBWEBSERVER_ROOT que está dentro deste ZIP.
+3. Copie a pasta inteira chamada:
+   Gaspar_Aesthetics_Painel_Admin_COM_LOGIN
+4. Cole essa pasta diretamente dentro da pasta root do USBWebserver.
+   Exemplo de caminho final:
+   USBWebserver v8.6\root\Gaspar_Aesthetics_Painel_Admin_COM_LOGIN\api_mobile.php
+
+IMPORTANTE: não copie a pasta USBWEBSERVER_ROOT inteira para dentro de root.
+Copie somente a pasta Gaspar_Aesthetics_Painel_Admin_COM_LOGIN.
+Não deixe uma pasta duplicada dentro dela. O arquivo api_mobile.php deve ficar
+exatamente um nível abaixo de Gaspar_Aesthetics_Painel_Admin_COM_LOGIN.
+
+5. Inicie Apache e MySQL no USBWebserver.
+6. O arquivo conexao.php já vem configurado para o padrão usado no USBWebserver:
+   Host: localhost
+   Usuário: root
+   Senha: usbw
+   Banco: gaspar_aesthetics
+   Se o seu phpMyAdmin usa outra senha ou outro banco, ajuste esses valores em:
+   root\Gaspar_Aesthetics_Painel_Admin_COM_LOGIN\conexao.php
+
+7. NÃO importe o SQL novamente se o banco gaspar_aesthetics já estiver com os seus
+   dados. Faça backup antes de importar qualquer SQL.
+
+TESTES NO NAVEGADOR DO COMPUTADOR
+
+A) Verificar se o PHP está publicado e se o banco conecta:
+http://localhost:8080/Gaspar_Aesthetics_Painel_Admin_COM_LOGIN/verificar_banco.php
+
+B) Testar se a API do aplicativo responde:
+http://localhost:8080/Gaspar_Aesthetics_Painel_Admin_COM_LOGIN/api_mobile.php?acao=sessao
+
+Deve mostrar {"ok":true,"logado":false,...}.
+
+C) Entrar no painel pelo navegador (login.php) e, na mesma janela, abrir:
+http://localhost:8080/Gaspar_Aesthetics_Painel_Admin_COM_LOGIN/api_mobile.php?acao=bootstrap
+
+O teste C deve mostrar um JSON que começa com {"ok":true,...} e contém produtos,
+clientes, marcas, categorias, vendedores e vendas. Sem login, a resposta é
+"Sessão expirada. Faça login novamente." (isso é o comportamento esperado).
+
+Se aparecer HTTP 404:
+- confirme que o nome da pasta está exatamente como acima;
+- confirme que api_mobile.php está dentro dela;
+- confirme que a pasta está diretamente dentro de root, sem uma pasta extra;
+- confira a porta do Apache. O USBWebserver 8.6 costuma usar 8080; se a sua porta
+  for diferente, troque 8080 nos endereços de teste e no endereço do aplicativo.
+
+ENDEREÇO NO ANDROID STUDIO / EMULADOR PIXEL 4
+
+O aplicativo já vem com este endereço padrão:
+http://10.0.2.2:8080/Gaspar_Aesthetics_Painel_Admin_COM_LOGIN/
+
+Não use localhost dentro do emulador: nesse caso localhost é o próprio Android virtual.
+Se mudar a porta ou o nome da pasta, abra a engrenagem do aplicativo e altere a URL.
+
+CELULAR FÍSICO
+
+O celular e o computador devem estar na mesma rede Wi-Fi. Substitua 10.0.2.2 pelo
+IPv4 local do computador, mantendo a porta e o restante do caminho. Talvez seja
+necessário liberar a porta do Apache no Firewall do Windows.
+
+LOGIN NO APLICATIVO
+O app pede usuário e senha, os mesmos do login.php do painel. Exemplos:
+- usuário admin (ou luiz) com a senha do administrador definida em funcoes.php;
+- vendedores dos dados fictícios: ana.silva, bruno.costa, carla.mendes / senha 123456.
+
+O APLICATIVO NÃO SE CONECTA DIRETAMENTE AO MYSQL.
+Fluxo correto: Android -> API PHP (api_mobile.php/api_admin.php) -> MySQL.
+Assim o app consulta os mesmos registros usados pelo painel PHP.
+
+DADOS E FUNCIONALIDADES
+- O app lê produtos, clientes, marcas, categorias, vendedores e vendas.
+- Cadastrar cliente/produto e registrar venda usa api_admin.php.
+- Registrar venda grava a compra e os itens e reduz o estoque na mesma transação.
+- As últimas cinco vendas aparecem após existirem vendas cadastradas.
+- Todas as chamadas exigem o login; sem sessão o PHP responde HTTP 401.

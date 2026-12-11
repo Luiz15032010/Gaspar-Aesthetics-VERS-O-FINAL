@@ -1,0 +1,66 @@
+VALIDACAO DO PACOTE GASPAR AESTHETICS MOBILE
+
+Verificacoes executadas neste ambiente:
+[OK] Estrutura do projeto Android Studio (settings.gradle.kts, build.gradle.kts e app/).
+[OK] Configuracao de dependencias Kotlin/Compose/Retrofit/DataStore.
+[OK] AndroidManifest.xml e recursos XML analisados como XML valido.
+[OK] Todos os arquivos PHP do backend passaram em php -l, incluindo api_mobile.php.
+[OK] As quatro acoes enviadas pelo app existem em api_admin.php:
+     cadProduto, cadCliente, registrarVenda e setEstoque.
+[OK] Os nomes dos campos enviados pelo app correspondem aos campos lidos pelo PHP.
+[OK] O endereco padrao do app corresponde ao nome da pasta PHP incluida no pacote.
+[OK] Arquivo SQL original enviado pelo grupo incluido sem alteracao.
+[OK] Script Gradle 8.13 configurado com verificacao SHA-256 oficial.
+
+PENDENCIA IDENTIFICADA NO EMPACOTAMENTO:
+O pacote recebido nao contem gradle/wrapper/gradle-wrapper.jar. Os scripts
+gradlew/gradlew.bat dependem desse arquivo para iniciar o Gradle Wrapper. A raiz do
+projeto foi corrigida neste ZIP, mas a execucao do Wrapper pelo terminal ainda nao foi
+validada nem pode ser declarada pronta sem restaurar o JAR oficial correspondente.
+
+LIMITES DESTA VALIDACAO:
+Este ambiente nao possui Android SDK instalado nem acesso de rede para baixar Gradle,
+plugins e dependencias. Portanto, nao foi possivel executar gradle assembleDebug,
+instalar o app em emulador ou gerar um APK aqui. A compilacao Android real deve ser
+feita no Android Studio do grupo, apos a primeira sincronizacao do Gradle.
+
+[OK] Incluída cópia pronta do backend em USBWEBSERVER_ROOT/ para publicação direta.
+[OK] Erro HTTP 404 agora apresenta orientação específica no aplicativo.
+[OK] Falha de conexão MySQL nos endpoints mobile agora retorna JSON HTTP 500.
+[OK] SQL do diretório database sincronizado com gaspar_aesthetics_FIXED.sql fornecido.
+
+ALTERAÇÃO: CONEXÃO COM O PAINEL COM LOGIN
+[OK] Endereço padrão do app alterado para .../Gaspar_Aesthetics_Painel_Admin_COM_LOGIN/
+     (endereços salvos da pasta antiga são migrados automaticamente).
+[OK] api_mobile.php criado no painel COM LOGIN com as ações login, logout, sessao
+     e bootstrap; bootstrap e api_admin.php exigem sessão e respondem HTTP 401 sem ela.
+[OK] login.php e api_mobile.php usam a mesma função autenticarUsuario (funcoes.php).
+[OK] App com tela de login, botão Sair, cookie de sessão compartilhado (CookieJar)
+     e retorno ao login quando a sessão expira.
+[OK] Models.kt aceita as chaves em português devolvidas pelo PHP (idProduto, nome,
+     erro, produtos, ...). Antes, o app esperava nomes em inglês e as listas vinham vazias.
+[OK] Testado com PHP 8.3 + MariaDB: login de administrador e de vendedor (bcrypt),
+     senha errada, bloqueio sem login, bootstrap, registrar venda, cadastrar cliente,
+     logout e bloqueio após logout. Respostas reais do PHP lidas com o Models.kt.
+[PENDENTE] Compilação Android completa no Android Studio (sem Android SDK neste ambiente).
+
+ALTERAÇÃO: VISUAL DO PAINEL, ARQUITETURA E NOTIFICAÇÃO
+[OK] Visual igual ao painel web: cores do admin.css, fontes Playfair Display e Poppins
+     (res/font, licença SIL OFL), cards, selos de status, textos e login como login.php.
+[OK] As 8 seções do painel no app (menu lateral): Visão Geral, Clientes, Produtos, Estoque,
+     Marcas, Categorias, Vendedores e Histórico de Vendas.
+[OK] Código dividido em ViewModel, telas (ui/screens), componentes (ui/components) e tema.
+     A camada data/ (ApiService, Models, SettingsStore) e o back-end PHP não foram alterados.
+[OK] Notificação de estoque baixo com permissão POST_NOTIFICATIONS.
+[OK] Testadas no PHP 8.3 + MariaDB todas as ações usadas pelas novas telas: cadMarca, exMarca,
+     cadCategoria, exCategoria, cadVendedor (e login com o novo vendedor), exVendedor,
+     cadProduto, setEstoque, exProduto e exCliente.
+[OK] Verificação de sintaxe Kotlin sem erros.
+[PENDENTE] Compilação Android completa no Android Studio (sem Android SDK neste ambiente).
+
+ALTERAÇÃO: LOGO E CORES
+[OK] Ícone do app (adaptive icon) gerado a partir da logo oficial (mipmap-*/ic_launcher_foreground.png).
+[OK] Logo no login, na barra superior, no menu e no banner da Visão Geral (drawable-nodpi).
+[OK] Roxo da logo na barra superior, no menu, no banner e nas mensagens de sucesso; indicadores e
+     avatares coloridos. Dourado do painel mantido nos botões de ação.
+[OK] Verificação de sintaxe Kotlin sem erros. Camada data/ e back-end PHP não alterados.
